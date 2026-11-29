@@ -12,9 +12,6 @@ on:
           - ubuntu-26.04
           - macos-latest
         default: 'all'
-  push:
-    branches:
-      - master
   pull_request:
     branches:
       - master
