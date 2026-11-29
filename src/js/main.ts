@@ -299,11 +299,7 @@ function init(): void {
     gui.Window.get().menu = mb;
   }
 
-  if (!Environment.isIntegrationTest() && UserAgent.isUnsupported()) {
-    $.publish(Events.DIALOG_SHOW, {
-      dialogId: "unsupported-browser"
-    });
-  }
+  // Browser blocker disabled: run on any device, no unsupported-browser popup.
 
   function render(delta: number): void {
     drawingController.render();
