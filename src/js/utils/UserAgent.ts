@@ -4,16 +4,17 @@ type SupportedUserAgent = "isEdge" | "isChrome" | "isFirefox";
 
 const isEdge = /edge\//i.test(ua);
 const isOpera = /OPR\//.test(ua);
+const isCriOS = /CriOS/.test(ua);
 const hasChrome = /Chrome/i.test(ua);
 const hasSafari = /Safari\//.test(ua);
 const isFirefox = /Firefox/i.test(ua);
-const isChrome = hasChrome && !isOpera && !isEdge;
-const isSafari = hasSafari && !isOpera && !isEdge;
+const isChrome = (hasChrome || isCriOS) && !isOpera && !isEdge;
+const isSafari = hasSafari && !isOpera && !isEdge && !isCriOS;
 
 const getVersion = function (): number | undefined {
   let match;
   if (isChrome) {
-    match = /Chrome\/(\d+)/i.exec(ua);
+    match = /(?:Chrome|CriOS).([0-9]+)/i.exec(ua);
   } else if (isFirefox) {
     match = /Firefox\/(\d+)/i.exec(ua);
   } else {
